@@ -1,0 +1,44 @@
+{
+  "name": "nepse-api",
+  "version": "0.1.0",
+  "description": "Node.js wrapper around NepseUnofficialApi (Python)",
+  "main": "src/index.js",
+  "types": "types/index.d.ts",
+  "type": "commonjs",
+  "bin": {
+    "nepse-node": "bin/nepse-node.js"
+  },
+  "scripts": {
+    "postinstall": "node scripts/postinstall.js",
+    "test": "node -e \"console.log('ok')\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "nepse",
+    "nepalstock",
+    "stocks",
+    "wrapper",
+    "python"
+  ],
+  "author": "writeshh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/writeshh/nepse-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/writeshh/nepse-api/issues"
+  },
+  "homepage": "https://github.com/writeshh/nepse-api#readme",
+  "files": [
+    "src/",
+    "bin/",
+    "bridge/nepse_bridge.py",
+    "scripts/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ]
+}
