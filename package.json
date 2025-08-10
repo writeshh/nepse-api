@@ -1,5 +1,5 @@
 {
-  "name": "nepse-api",
+  "name": "@writeshh/nepse-sdk",
   "version": "0.1.1",
   "description": "Node.js wrapper around NepseUnofficialApi (Python)",
   "main": "src/index.js",
@@ -26,12 +26,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/writeshh/nepse-api.git"
+    "url": "https://github.com/writeshh/nepse-sdk.git"
   },
   "bugs": {
-    "url": "https://github.com/writeshh/nepse-api/issues"
+    "url": "https://github.com/writeshh/nepse-sdk/issues"
   },
-  "homepage": "https://github.com/writeshh/nepse-api#readme",
+  "homepage": "https://github.com/writeshh/nepse-sdk#readme",
   "files": [
     "src/",
     "bin/",

@@ -7,7 +7,7 @@ Upstream library: https://github.com/basic-bgnr/NepseUnofficialApi
 ### Install
 
 ```
-npm i nepse-unofficial-api-node
+npm i @writeshh/nepse-sdk
 ```
 
 - Requires Python >= 3.11.
@@ -29,7 +29,7 @@ pip3 install --user git+https://github.com/basic-bgnr/NepseUnofficialApi
 ### Usage (Node API)
 
 ```js
-const { NepseNode } = require('nepse-unofficial-api-node');
+const { NepseNode } = require('@writeshh/nepse-sdk');
 
 (async () => {
   const nepse = new NepseNode();
@@ -49,7 +49,7 @@ const { NepseNode } = require('nepse-unofficial-api-node');
 TypeScript usage:
 
 ```ts
-import { NepseNode, CompanyBasicInfo } from 'nepse-unofficial-api-node';
+import { NepseNode, CompanyBasicInfo } from '@writeshh/nepse-sdk';
 
 const nepse = new NepseNode();
 
