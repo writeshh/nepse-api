@@ -1,11 +1,19 @@
 const { spawn } = require('node:child_process');
-const { join } = require('node:path');
+const { join, dirname } = require('node:path');
 const fs = require('node:fs');
 
 function runBridge(method, args = {}, options = {}) {
   let python = options.python || process.env.NEPSE_NODE_PYTHON || 'python3';
   const isAsync = options.async === true;
-  const scriptPath = join(__dirname, '..', 'bridge', 'nepse_bridge.py');
+  // Resolve script path robustly
+  let scriptPath;
+  try {
+    // Prefer resolving the script file explicitly; throws if missing in installed package
+    scriptPath = require.resolve('..' + '/bridge/nepse_bridge.py');
+  } catch (_) {
+    const packageRoot = dirname(require.resolve('..' + '/package.json'));
+    scriptPath = join(packageRoot, 'bridge', 'nepse_bridge.py');
+  }
   // Prefer local venv python if present
   try {
     const hint = join(__dirname, '..', 'bridge', '.python_path');

@@ -1,4 +1,4 @@
-## nepse-unofficial-api-node
+## NEPSE SDK
 
 Node.js wrapper around the Python library NepseUnofficialApi. It invokes a small Python bridge to access the underlying functionality.
 
