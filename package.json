@@ -1,43 +1,67 @@
 {
   "name": "@writeshh/nepse-sdk",
-  "version": "0.1.2",
-  "description": "Node.js wrapper around NepseUnofficialApi (Python)",
-  "main": "src/index.js",
-  "types": "types/index.d.ts",
+  "version": "1.0.0",
+  "description": "Native Node.js/TypeScript client for the unofficial Nepal Stock Exchange (NEPSE) API. No Python runtime required.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "type": "commonjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
     "nepse-node": "bin/nepse-node.js"
   },
   "scripts": {
-    "postinstall": "node scripts/postinstall.js",
-    "test": "node -e \"console.log('ok')\""
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prebuild": "npm run clean",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.js",
+    "test:live": "NEPSE_LIVE=1 npm test",
+    "prepublishOnly": "npm run clean && npm run build && npm test"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "typescript": "^5.5.4"
   },
   "keywords": [
     "nepse",
     "nepalstock",
+    "nepal",
+    "stock-exchange",
     "stocks",
-    "wrapper",
-    "python"
+    "finance",
+    "market-data",
+    "typescript",
+    "sdk"
   ],
   "author": "writeshh",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/writeshh/nepse-sdk.git"
+    "url": "git+https://github.com/writeshh/nepse-sdk.git"
   },
   "bugs": {
     "url": "https://github.com/writeshh/nepse-sdk/issues"
   },
   "homepage": "https://github.com/writeshh/nepse-sdk#readme",
   "files": [
+    "dist/",
     "src/",
     "bin/",
-    "bridge/nepse_bridge.py",
-    "scripts/",
-    "types/",
+    "assets/nepse/",
     "changelogs.md",
     "README.md",
     "LICENSE"
